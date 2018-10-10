@@ -49,7 +49,7 @@ Currently, the following types can be used from the AxisvM libraries:
 * cross-section: I, hollow (pipe, box), solid round and rectangular cross-sections (from AxisVM cross-section library).
 
 ## Tips
-* Before adding lines to the SendLines or SendMembers nodes, flatten the list! Otherwise, multiple AxisVM models are created.
+* Before adding lines to the SendLines or SendMembers nodes, flatten the list if it is not one-dimensional! Otherwise, multiple AxisVM models are created (one for each one-dimensional sub-list).
 * Keep the boolean input of the export nodes false while changing the geometry of the model. 
 
 ## Units
