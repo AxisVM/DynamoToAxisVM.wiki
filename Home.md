@@ -59,3 +59,5 @@ All the models are exported in meters.
 The *.dyn example files demonstrate the use of all the components. They show how to create and export a simple beam and a more complex parametric 3D gridshell structure.
 
 One of the main advantages of linking AxisVM with Dynamo is that in Dynamo, it is possible to create parametric models (templates) easily. For example, the geometry of a truss can be defined by its span, height, and structural layout parameters. Example Dynamo template files are FrameTemplate.dyn and TrussTemplate.dyn. 
+
+![Frame template](https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/FrameTemplate.png)
