@@ -61,3 +61,4 @@ The *.dyn [example files](https://github.com/AxisVM/DynamoToAxisVM/tree/master/D
 One of the main advantages of linking AxisVM with Dynamo is that in Dynamo, it is possible to create parametric models (templates) easily. For example, the geometry of a truss can be defined by its span, height, and structural layout parameters. Example for [Dynamo template files](https://github.com/AxisVM/DynamoToAxisVM/tree/master/Documentation/Examples%20and%20Templates) are FrameTemplate.dyn and TrussTemplate.dyn. 
 
 ![Frame template](https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/FrameTemplate.png)
+![Truss template](https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/TrussTemplate.png)
