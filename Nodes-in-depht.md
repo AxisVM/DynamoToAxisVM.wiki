@@ -14,12 +14,12 @@ Currently, models with straight lines can be exported to AxisVM. There are two a
 
 * SendLines: send only lines with geometric data, useful if geometric data needs to be sent to AxisVM rapidly;
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20lines%20node.png" alt="Export lines node"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20lines%20node.png" alt="Export lines node" height="300"/>
 </p>
 
 * SendMembers: send line element called AxMember, for which the element type (truss, beam, rib), material property, and cross-section have to be defined.
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20members%20node.png" alt="Export members node"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20members%20node.png" alt="Export members node" height="300"/>
 </p>
 
 To start the export, add a boolean node to the nodes and set them to True.
@@ -28,7 +28,7 @@ To start the export, add a boolean node to the nodes and set them to True.
 The group name, element type (truss, beam, rib), material property, and cross-section should all be defined as strings. The group name helps to distinguish elements in Grasshopper. Any group name can be given (e.g. beams, columns) and this will not influence the AxisVM model. The material property and the cross-section have to be chosen from the AxisVM type libraries (see restrictions below). It is essential that the exact names are given in the strings.
 
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/AxMember%20node.png" alt="AxMember node"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/AxMember%20node.png" alt="AxMember node" height="300"/>
 </p>
 
 Currently, the following types can be used from the AxisvM libraries:
@@ -39,16 +39,16 @@ Currently, the following types can be used from the AxisvM libraries:
 These nodes enable to define nodal supports in the structure. For adding supports, the node IDs shall be defined as a list of integers. You can use the Extra nodes for finding the appropriate node IDs of the points where you want to define a support. Note, that AxisVM node IDs start with 1 and not with zero. 
 
 # Load
-These nodes enable to define either nodal loads or self weight to the structure. Self weight is added to each element in the structure. For adding point loads, the node IDs shall be defined. You can use the Extra nodes for finding the appropriate node IDs of the points where you want to define a support. Note, that AxisVM node IDs start with 1 and not with zero. 
+These nodes enable to define either nodal loads or self-weight to the structure. Self-weight is added to each element in the structure. For adding point loads, the node IDs shall be defined. You can use the Extra nodes for finding the appropriate node IDs of the points where you want to define a support. Note, that AxisVM node IDs start with 1 and not with zero. 
 
 # Extra
-Functions that help in finding the node IDs (node indeces) of any defined node in the model. PtListIndex finds the node ID of a point from a list of points. The list of points is usually the Points output of the ExportOptions.SendMembers node. 
+Functions that help in finding the node IDs (node indices) of any defined node in the model. PtListIndex finds the node ID of a point from a list of points. The list of points is usually the Points output of the ExportOptions.SendMembers node. 
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/PtListIndex.png" alt="Extra.PtListIndex node"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/PtListIndex%20node.png" alt="Extra.PtListIndex node"/>
 </p>
 PtListIndexatHeight finds the node ID of all points with a given z coordinate.
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/PtListIndexatHeight.png" alt="Extra.PtListIndexAtHeight"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Extra.PtListIndexAtHeight%20node.png" alt="Extra.PtListIndexAtHeight"/>
 </p>
 
 # Analysis
