@@ -20,7 +20,7 @@ Currently, models with straight lines can be exported to AxisVM. There are two a
   <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20members%20node.png" alt="Export members node" height="270"/>
 </p>
 
-To activate these nodes and to start the export, add a boolean node to the SendLines/SendMembers node and set it to True. when the SendLines/SendMembers is active, changing a parameter of the model, the AxisVM model will also be updated. Parameters of the models may be:
+To activate these nodes and to start the export, add a boolean node to the SendLines/SendMembers node and set it to True. When the SendLines/SendMembers node is active, changing a parameter of the model, the AxisVM model will also be updated. Parameters of the models may be:
 * position and length of lines or AxMembers, 
 * properties of AxMembers, 
 * support conditions, 
