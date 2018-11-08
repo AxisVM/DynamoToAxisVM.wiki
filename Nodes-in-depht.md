@@ -5,7 +5,7 @@ The following 12 nodes are available for creating models and exporting them to A
 
 # AxModel
 
-To start a new model, first, create an AxModel with the StartAxModel node. This will establish a new connection to AxisVM (COM server). AxisVM will not yet be visible, until either of the export options is activated (see below at Export Options). Note: once the AxisVM model is closed, the connection is lost between AxisVM and the model in Dynamo. You should start a new model by deleting the StartAxModel node and creating a new one.
+To start a new model, first, create an AxModel with the StartAxModel node. This will establish a new connection to AxisVM (COM server). AxisVM will not yet be visible until either of the export options is activated (see below at Export Options).
 
 # Export options
 Currently, models with straight lines can be exported to AxisVM. There are two available exporting options:
@@ -57,7 +57,7 @@ PtListIndexatHeight finds the node ID of all points with a given z coordinate.
 Use this node to run linear static analysis in AxisVM. This is a work in progress node. If this node is set to true, then after changing any parameter of the structure in Dynamo, the analysis will rerun. For large models, this might take long, and therefore it is suggested to set it to false, while changing several Dynamo parameters.
 
 # Tips and notes
+* Once the AxisVM model is closed, the connection is lost between AxisVM and the model in Dynamo. You can start a new model by deleting the StartAxModel node and creating a new AxisVM model. Existing AxisVM models can not be modified.
 * Before adding lines to the SendLines or SendMembers nodes, flatten the list if it is not one-dimensional! Otherwise, multiple AxisVM models are created (one for each one-dimensional sub-list).
-* Keep the boolean input of the export nodes false while changing the geometry of the model. 
-* If changing the topology (number of beams), start a new AxModel! Do not change the topology of an existing AxisVM model. If changing a geometric parameter in Dynamo increases or decreases the number of lines/AxMembers of a SendLines/SendMembers node, then the AxisVM model will not be properly updated.
+* If changing the topology (number of beams), start a new AxModel. Do not change the topology of an existing AxisVM model. If changing a geometric parameter in Dynamo increases or decreases the number of lines/AxMembers of a SendLines/SendMembers node, then the AxisVM model will not be properly updated.
 * Deleting a support/load/Axmember node will not erase the relevant support/load/member in AxisVM.
