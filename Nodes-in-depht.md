@@ -1,13 +1,11 @@
-The following 12 nodes are available for creating models and exporting them to AxisVM:
+The following 12 nodes are available for creating models and exporting them to AxisVM. In the following, these nodes are covered in depth. The order of the explanations follows the order of building the parametric model in Dynamo. 
 <p align="center">
   <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Nodes%20overview.png" alt="Nodes overview" height="400"/>
 </p>
 
-In the following, these nodes are covered in depths. the order of the exlanations folllow the logic of building the parametric model. 
+# AxModel
 
-# Start a new model: AxModel
-
-First, create an AxisVM model with the StartAxModel node. This will establish a new connection to AxisVM (new instance of the interface). 
+To start a new model, first, create an AxModel with the StartAxModel node. This will establish a new connection to AxisVM (COM server). 
 
 Note: once the AxisVM model is closed, the connection is lost between AxisVM and the model in Dynamo. You should start a new model by deleting the StartAxModel node and creating a new one.
 
@@ -52,6 +50,9 @@ PtListIndexatHeight finds the node ID of all points with a given z coordinate.
 <p align="center">
   <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/PtListIndexatHeight.png" alt="Extra.PtListIndexAtHeight"/>
 </p>
+
+# Analysis
+Linear static analysis. Work in progress.
 
 # Tips
 * Before adding lines to the SendLines or SendMembers nodes, flatten the list if it is not one-dimensional! Otherwise, multiple AxisVM models are created (one for each one-dimensional sub-list).
