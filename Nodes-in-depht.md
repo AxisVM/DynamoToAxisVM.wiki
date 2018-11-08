@@ -12,12 +12,12 @@ Currently, models with straight lines can be exported to AxisVM. There are two a
 
 * SendLines: send only lines with geometric data, useful if geometric data needs to be sent to AxisVM rapidly;
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20lines%20node.png" alt="Export lines node" height="300"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20lines%20node.png" alt="Export lines node" height="240"/>
 </p>
 
 * SendMembers: send line element called AxMember, for which the element type (truss, beam, rib), material property, and cross-section have to be defined.
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20members%20node.png" alt="Export members node" height="300"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20members%20node.png" alt="Export members node" height="270"/>
 </p>
 
 To activate these nodes and to start the export, add a boolean node to the SendLines/SendMembers node and set it to True. when the SendLines/SendMembers is active, changing a parameter of the model, the AxisVM model will also be updated. Parameters of the models may be:
@@ -30,7 +30,7 @@ To activate these nodes and to start the export, add a boolean node to the SendL
 The group name, element type (truss, beam, rib), material property, and cross-section should all be defined as strings. The group name helps to distinguish elements in Grasshopper. Any group name can be given (e.g. beams, columns) and this will not influence the AxisVM model. The material property and the cross-section have to be chosen from the AxisVM type libraries (see restrictions below). It is essential that the exact names are given in the strings.
 
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/AxMember%20node.png" alt="AxMember node" height="300"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/AxMember%20node.png" alt="AxMember node" height="250"/>
 </p>
 
 Currently, the following types can be used from the AxisvM libraries:
@@ -46,11 +46,11 @@ These nodes enable to define either nodal loads or self-weight to the structure.
 # Extra
 Functions that help in finding the node IDs (node indices) of any defined node in the model. PtListIndex finds the node ID of a point from a list of points. The list of points is usually the Points output of the ExportOptions.SendMembers node. 
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Extra.PtListIndex%20node.png" alt="Extra.PtListIndex node"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Extra.PtListIndex%20node.png" alt="Extra.PtListIndex node" height="250"/>
 </p>
 PtListIndexatHeight finds the node ID of all points with a given z coordinate.
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Extra.PtListIndexAtHeight%20node.png" alt="Extra.PtListIndexAtHeight"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Extra.PtListIndexAtHeight%20node.png" alt="Extra.PtListIndexAtHeight" height="250"/>
 </p>
 
 # Analysis
