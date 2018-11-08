@@ -5,9 +5,7 @@ The following 12 nodes are available for creating models and exporting them to A
 
 # AxModel
 
-To start a new model, first, create an AxModel with the StartAxModel node. This will establish a new connection to AxisVM (COM server). 
-
-Note: once the AxisVM model is closed, the connection is lost between AxisVM and the model in Dynamo. You should start a new model by deleting the StartAxModel node and creating a new one.
+To start a new model, first, create an AxModel with the StartAxModel node. This will establish a new connection to AxisVM (COM server). AxisVM will not yet be visible, until either of the export options is activated (see below at Export Options). Note: once the AxisVM model is closed, the connection is lost between AxisVM and the model in Dynamo. You should start a new model by deleting the StartAxModel node and creating a new one.
 
 # Export options
 Currently, models with straight lines can be exported to AxisVM. There are two available exporting options:
@@ -22,7 +20,11 @@ Currently, models with straight lines can be exported to AxisVM. There are two a
   <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Export%20members%20node.png" alt="Export members node" height="300"/>
 </p>
 
-To start the export, add a boolean node to the nodes and set them to True.
+To activate these nodes and to start the export, add a boolean node to the SendLines/SendMembers node and set it to True. when the SendLines/SendMembers is active, changing a parameter of the model, the AxisVM model will also be updated. Parameters of the models may be:
+* position and length of lines or AxMembers, 
+* properties of AxMembers, 
+* support conditions, 
+* loads.
 
 # Defining a line element: AxMember
 The group name, element type (truss, beam, rib), material property, and cross-section should all be defined as strings. The group name helps to distinguish elements in Grasshopper. Any group name can be given (e.g. beams, columns) and this will not influence the AxisVM model. The material property and the cross-section have to be chosen from the AxisVM type libraries (see restrictions below). It is essential that the exact names are given in the strings.
@@ -44,7 +46,7 @@ These nodes enable to define either nodal loads or self-weight to the structure.
 # Extra
 Functions that help in finding the node IDs (node indices) of any defined node in the model. PtListIndex finds the node ID of a point from a list of points. The list of points is usually the Points output of the ExportOptions.SendMembers node. 
 <p align="center">
-  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/PtListIndex%20node.png" alt="Extra.PtListIndex node"/>
+  <img src="https://github.com/AxisVM/DynamoToAxisVM/blob/master/Documentation/images/Extra.PtListIndex%20node.png" alt="Extra.PtListIndex node"/>
 </p>
 PtListIndexatHeight finds the node ID of all points with a given z coordinate.
 <p align="center">
@@ -52,8 +54,10 @@ PtListIndexatHeight finds the node ID of all points with a given z coordinate.
 </p>
 
 # Analysis
-Linear static analysis. Work in progress.
+Use this node to run linear static analysis in AxisVM. This is a work in progress node. If this node is set to true, then after changing any parameter of the structure in Dynamo, the analysis will rerun. For large models, this might take long, and therefore it is suggested to set it to false, while changing several Dynamo parameters.
 
-# Tips
+# Tips and notes
 * Before adding lines to the SendLines or SendMembers nodes, flatten the list if it is not one-dimensional! Otherwise, multiple AxisVM models are created (one for each one-dimensional sub-list).
 * Keep the boolean input of the export nodes false while changing the geometry of the model. 
+* If changing the topology (number of beams), start a new AxModel! Do not change the topology of an existing AxisVM model. If changing a geometric parameter in Dynamo increases or decreases the number of lines/AxMembers of a SendLines/SendMembers node, then the AxisVM model will not be properly updated.
+* Deleting a support/load/Axmember node will not erase the relevant support/load/member in AxisVM.
