@@ -20,7 +20,7 @@ Download and install the *AxisVM Export* package using Dynamo's Package Manager.
 All the models are exported in meters.
 
 ## Examples and templates
-The *.dyn [example files](https://github.com/AxisVM/DynamoToAxisVM/tree/master/Documentation/Examples%20and%20Templates) demonstrate the use of all the components. They show how to create and export a simple beam (Beam.dyn), a one-storey frame structure (Frame_one_storey.dyn), and more complex parametric structures (Gridshell.dyn, Corrugated Vault.dyn, Shukov tower.dyn). These examples are also available in the folder, where the package was installed (this folder can be found in Dynamo if you go to Packages>Manage Packages: at AxisVM Export click on the three dots>Show root Director; it is usually at: ...AppData\Roaming\Dynamo\Dynamo Core\2.0\packages\AxisVM Export\extra\).
+The *.dyn [example files](https://github.com/AxisVM/DynamoToAxisVM/tree/master/Documentation/Examples%20and%20Templates) demonstrate the use of all the components. They show how to create and export a simple beam (Beam.dyn), a one-story frame structure (Frame_one_storey.dyn), and more complex parametric structures (Gridshell.dyn, Corrugated Vault.dyn, Shukov tower.dyn). These examples are also available in the folder, where the package was installed (this folder can be found in Dynamo if you go to Packages>Manage Packages: at AxisVM Export click on the three dots>Show root Director; it is usually at: ...AppData\Roaming\Dynamo\Dynamo Revit\2.0\packages\AxisVM Export\extra\  or ...AppData\Roaming\Dynamo\Dynamo Core\2.0\packages\AxisVM Export\extra\).
 
 It is highly recommended to start learning by looking at the Beam.dyn example file.
 
